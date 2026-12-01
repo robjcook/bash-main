@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# args — print how many arguments this command received, each in brackets.
+#
+# Use it in place of any command to see exactly what the shell passed after
+# expansion, word splitting, globbing, and quote removal:
+#
+#   args $name      vs.   args "$name"
+
+printf '%d args:' "$#"
+# printf reuses its format until the arguments run out, but always runs it at
+# least once — so with zero arguments it would print " []". Guard against that.
+(($#)) && printf ' [%s]' "$@"
+echo
